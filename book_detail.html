@@ -1,0 +1,142 @@
+<!doctype html>
+<html>
+  <head>
+    <title>{{ book.title }} | Ecommerce Bookstore</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background-color: #f4f6f8;
+        color: #1f2937;
+      }
+
+      header {
+        background-color: #1e293b;
+        color: white;
+        padding: 22px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      header h1 {
+        margin: 0;
+        font-size: 25px;
+      }
+
+      .cart-link {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+      }
+
+      .cart-link:hover {
+        text-decoration: underline;
+      }
+
+      .container {
+        width: 85%;
+        max-width: 800px;
+        margin: 50px auto;
+      }
+
+      .book-card {
+        background-color: white;
+        padding: 35px;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      }
+
+      .book-title {
+        color: #0f172a;
+        font-size: 30px;
+        margin-top: 0;
+        margin-bottom: 10px;
+      }
+
+      .author {
+        color: #64748b;
+        font-size: 17px;
+        margin-bottom: 25px;
+      }
+
+      .price {
+        color: #0f172a;
+        font-size: 22px;
+        font-weight: bold;
+        margin-bottom: 25px;
+      }
+
+      .description-title {
+        font-weight: bold;
+        color: #334155;
+        margin-bottom: 8px;
+      }
+
+      .description {
+        line-height: 1.7;
+        color: #475569;
+        margin-bottom: 30px;
+      }
+
+      .add-button {
+        display: inline-block;
+        padding: 12px 22px;
+        background-color: #2563eb;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+      }
+
+      .add-button:hover {
+        background-color: #1d4ed8;
+      }
+
+      .back-link {
+        display: inline-block;
+        margin-left: 15px;
+        color: #475569;
+        text-decoration: none;
+      }
+
+      .back-link:hover {
+        color: #2563eb;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>Ecommerce Bookstore</h1>
+
+      <a href="{% url 'cart' %}" class="cart-link"> View Cart </a>
+    </header>
+
+    <div class="container">
+      <div class="book-card">
+        <h2 class="book-title">{{ book.title }}</h2>
+
+        <p class="author">
+          <strong>Author:</strong>
+          {{ book.authors.all|join:", " }}
+        </p>
+
+        <p class="price">${{ book.price }}</p>
+
+        <p class="description-title">Description</p>
+
+        <p class="description">{{ book.description }}</p>
+
+        <a href="{% url 'add_to_cart' book.id %}" class="add-button">
+          Add to Cart
+        </a>
+
+        <a href="{% url 'book_list' %}" class="back-link">
+          Back to all books
+        </a>
+      </div>
+    </div>
+  </body>
+</html>

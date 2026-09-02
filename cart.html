@@ -1,0 +1,180 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Shopping Cart | Ecommerce Bookstore</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background-color: #f4f6f8;
+        color: #1f2937;
+      }
+
+      header {
+        background-color: #1e293b;
+        color: white;
+        padding: 22px 40px;
+      }
+
+      header h1 {
+        margin: 0;
+        font-size: 25px;
+      }
+
+      .container {
+        width: 85%;
+        max-width: 900px;
+        margin: 40px auto;
+      }
+
+      .page-title {
+        color: #0f172a;
+        margin-bottom: 25px;
+      }
+
+      .cart-card {
+        background-color: white;
+        padding: 22px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      }
+
+      .cart-card h2 {
+        margin-top: 0;
+        margin-bottom: 8px;
+        color: #0f172a;
+      }
+
+      .author {
+        color: #64748b;
+      }
+
+      .price {
+        font-weight: bold;
+        font-size: 18px;
+      }
+
+      .remove-link {
+        display: inline-block;
+        margin-top: 5px;
+        color: #dc2626;
+        text-decoration: none;
+      }
+
+      .remove-link:hover {
+        text-decoration: underline;
+      }
+
+      .empty-cart {
+        background-color: white;
+        padding: 30px;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+        text-align: center;
+        color: #64748b;
+      }
+
+      .total-section {
+        background-color: white;
+        padding: 22px;
+        margin-top: 25px;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+      }
+
+      .total-section h3 {
+        margin: 0;
+        font-size: 22px;
+        color: #0f172a;
+      }
+
+      .buttons {
+        margin-top: 25px;
+        display: flex;
+        gap: 12px;
+      }
+
+      .continue-button {
+        display: inline-block;
+        padding: 12px 20px;
+        background-color: #1e293b;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+      }
+
+      .continue-button:hover {
+        background-color: #334155;
+      }
+
+      .checkout-button {
+        display: inline-block;
+        padding: 12px 20px;
+        background-color: #2563eb;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+      }
+
+      .checkout-button:hover {
+        background-color: #1d4ed8;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>Ecommerce Bookstore</h1>
+    </header>
+
+    <div class="container">
+      <h1 class="page-title">Shopping Cart</h1>
+
+      {% for book in books %}
+
+      <div class="cart-card">
+        <h2>{{ book.title }}</h2>
+
+        <p class="author">
+          <strong>Author:</strong>
+          {{ book.authors.all|join:", " }}
+        </p>
+
+        <p class="price">${{ book.price }}</p>
+
+        <a href="{% url 'remove_from_cart' book.id %}" class="remove-link">
+          Remove
+        </a>
+      </div>
+
+      {% empty %}
+
+      <div class="empty-cart">
+        <p>Your cart is empty.</p>
+      </div>
+
+      {% endfor %}
+
+      <div class="total-section">
+        <h3>Total: ${{ total }}</h3>
+      </div>
+
+      <div class="buttons">
+        <a href="{% url 'book_list' %}" class="continue-button">
+          Continue Shopping
+        </a>
+
+        {% if books %}
+
+        <a href="{% url 'checkout' %}" class="checkout-button">
+          Proceed to Checkout
+        </a>
+
+        {% endif %}
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Order Confirmation</title>
+  </head>
+
+  <body>
+    <h1>Order Confirmed!</h1>
+
+    <p>Thank you, {{ customer.name }}.</p>
+
+    <p>Your order number is {{ order.id }}.</p>
+
+    <p>Total: ${{ order.total_price }}</p>
+
+    <a href="{% url 'book_list' %}"> Continue Shopping </a>
+  </body>
+</html>
