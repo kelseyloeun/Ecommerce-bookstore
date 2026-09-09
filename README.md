@@ -107,6 +107,11 @@ Activate the virtual environment:
 
 Make sure the required environment variables are configured.
 
+Because your bookstore sends emails through iCloud, you'll need to set the two environment variables if you want checkout/email delivery to work:
+
+    export BOOKSTORE_EMAIL="your_icloud_email"
+    export BOOKSTORE_EMAIL_PASSWORD="your_app_specific_password"
+
 Then start the Django development server:
 
     python3 manage.py runserver
